@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senior Thesis: Empower Change — Kaelan Anderson</title>
+  <meta name="description" content="Kaelan Anderson's computer science senior thesis at the University of San Diego: a centralized energy dashboard built with USD's Office of Sustainability.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Layout and type follow reu-2024.html and sdsu-research.html. */
+    .reu-section {
+      margin: 2.5rem 0;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reu-section:last-of-type { border-bottom: none; }
+
+    .reu-section h2 {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 0.75rem;
+    }
+
+    .reu-section p { margin-bottom: 0.75rem; }
+
+    .reu-meta {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .reu-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: normal;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+    }
+
+    .reu-subtitle {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #666;
+      text-decoration: none;
+      margin-bottom: 2rem;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    .link-row {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .link-row a {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #666;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+    }
+
+    .link-row a:hover { color: var(--ink); border-color: var(--ink); }
+
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="site-name">Kaelan Anderson</a>
+  </header>
+
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="code.html" class="active" aria-current="page">Code</a></li>
+      <li><a href="Anderson_Kaelan_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+      <li><a href="mailto:kaelananderson@sandiego.edu">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+  <a href="code.html" class="back-link">← Code</a>
+
+  <div class="reu-meta">University of San Diego · Senior Thesis · 2024 - 2025</div>
+  <h1 class="reu-title">Empower Change: Data for a Greener Campus</h1>
+  <p class="reu-subtitle">Computer Science Capstone · Advisor: Dr. Jennifer Olsen · Client: John Alejandro, Director of Sustainability, USD Office of Sustainability</p>
+
+  <section class="reu-section" aria-label="Project description">
+    <p>
+      For my senior thesis in computer science, I worked on a three-person team with Sebastian Fernandez
+      and Wanda Young to build a sustainability dashboard for the University of San Diego. USD's Office of
+      Sustainability tracks energy from several sources, including campus solar arrays, a fuel cell, and the
+      local utility. Before this project, that data was spread across separate, private dashboards, which made
+      it hard for staff to compare systems or share results with the campus community.
+    </p>
+    <p>
+      Our dashboard brings these metrics into a single web application. Students, faculty, and staff can view
+      energy production and consumption through interactive charts, filter by building, energy system, or time
+      range, and open any chart in a larger view with a plain-language description of what it shows. The
+      dashboard is designed to work both as a website and on a TV display, and it explains units like kilowatt-hours
+      in everyday terms so that visitors without a technical background can follow along.
+    </p>
+    <p>
+      Administrators from the Office of Sustainability log in through a secure portal to upload new data from
+      the university's energy systems, which updates the visualizations automatically. We also connected
+      the dashboard directly to one data provider's API so that its data could be pulled in without manual uploads.
+    </p>
+  </section>
+
+  <section class="reu-section" aria-labelledby="build-heading">
+    <h2 id="build-heading">How it was built</h2>
+    <p>
+      The application has three parts: a Vue frontend that draws the charts with the ECharts library, a
+      Node.js and Express backend that serves the data through an API, and a PostgreSQL database that stores
+      each uploaded dataset. Admin passwords are securely hashed, and scheduled backend jobs handle routine
+      tasks such as report generation. We tested the frontend and backend with Vitest and the user interface
+      with Cypress, and we wrote documentation for both administrators and future developers.
+    </p>
+    <p>
+      We also considered how the dashboard could be misread. Showing only some metrics, or simplifying data
+      for a general audience, can strip away context and lead people to the wrong conclusions. The written
+      descriptions that accompany each enlarged chart are one way the dashboard adds that context back.
+    </p>
+    <!-- CONFIRM: add a sentence on which parts of the dashboard you personally built -->
+  </section>
+
+  <section class="reu-section" aria-labelledby="links-heading">
+    <h2 id="links-heading">Links</h2>
+    <div class="link-row">
+      <a href="https://github.com/usd-cs/COMP-491-24-25-Sustainability-Dashboard" target="_blank" rel="noopener">GitHub Repository ↗</a>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>© <script>document.write(new Date().getFullYear())</script> Kaelan Anderson</footer>
+
+</body>
+</html>
