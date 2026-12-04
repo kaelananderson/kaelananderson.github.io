@@ -178,7 +178,7 @@ body.home-page header, body.home-page nav { max-width: 780px; margin-left: auto;
 
 /* FOOTER */
 footer {
-  margin-top: 0;
+  margin-top: 3rem;
   padding: 0 0 2rem;
   font-size: 11px;
   letter-spacing: 0.06em;
