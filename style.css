@@ -1,9 +1,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --ink: #1a1a1a;
-  --muted: #999;
-  --border: #e0e0e0;
+  --ink: #1c2430;        /* headings and body text: deep slate */
+  --text-2: #3b4652;     /* secondary text, e.g. entry summaries */
+  --muted: #5b6672;      /* labels, nav, footer (AA contrast on white) */
+  --accent: #2b6a87;     /* soft deep blue: section headings, active nav, links */
+  --accent-2: #3e7262;   /* muted green: dates and affiliations */
+  --border: #dde3e8;
   --sans: 'Helvetica Neue', Arial, sans-serif;
   --serif: Georgia, serif;
 }
@@ -14,7 +17,7 @@ body {
   line-height: 1.7;
   color: var(--ink);
   background: #fff;
-  max-width: 780px;
+  max-width: 900px;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -73,7 +76,7 @@ nav {
 }
 
 .nav-links a:hover { color: var(--ink); }
-.nav-links a.active { color: #7ab8d4; }  /* light blue like neilgong.com */
+.nav-links a.active { color: var(--accent); }
 
 /* CONTENT */
 h1 {
@@ -96,11 +99,13 @@ p {
 }
 
 a { color: var(--ink); }
+p a { color: var(--accent); }
+p a:hover { color: var(--ink); }
 a:hover { text-decoration: underline; }
 
 /* HOME */
 body.home-page { max-width: 1100px; }
-body.home-page header, body.home-page nav { max-width: 780px; margin-left: auto; margin-right: auto; }
+body.home-page header, body.home-page nav { max-width: 900px; margin-left: auto; margin-right: auto; }
 .home-heading { text-align: center; margin-bottom: 1.75rem; }
 .home-grid {
   display: grid;
@@ -144,7 +149,7 @@ body.home-page header, body.home-page nav { max-width: 780px; margin-left: auto;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
   margin: 2.5rem 0 0;
 }
 
@@ -159,7 +164,7 @@ body.home-page header, body.home-page nav { max-width: 780px; margin-left: auto;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent-2);
   margin-bottom: 0.3rem;
 }
 
@@ -168,11 +173,11 @@ body.home-page header, body.home-page nav { max-width: 780px; margin-left: auto;
   color: var(--ink);
 }
 
-.entry h2 a:hover { text-decoration: underline; }
+.entry h2 a:hover { text-decoration: underline; color: var(--accent); }
 
 .entry p {
   margin-top: 0.4rem;
-  color: #666;
+  color: var(--text-2);
   font-size: 14px;
 }
 
@@ -182,7 +187,7 @@ footer {
   padding: 0 0 2rem;
   font-size: 11px;
   letter-spacing: 0.06em;
-  color: #666;
+  color: var(--muted);
   text-align: center;
 }
 
@@ -199,7 +204,7 @@ footer {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #666;
+  color: var(--muted);
 }
 
 .footer-links a:hover { color: var(--ink); }
@@ -207,7 +212,7 @@ footer {
 .footer-copy {
   margin: 0;
   font-size: 11px;
-  color: #666;
+  color: var(--muted);
 }
 
 @media (max-width: 520px) {
