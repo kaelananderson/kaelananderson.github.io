@@ -180,10 +180,35 @@ body.home-page header, body.home-page nav { max-width: 780px; margin-left: auto;
 footer {
   margin-top: 5rem;
   padding: 2rem 0;
+  border-top: 1px solid var(--border);
   font-size: 11px;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: #666;
   text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links a {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #666;
+}
+
+.footer-links a:hover { color: var(--ink); }
+
+.footer-copy {
+  margin: 0;
+  font-size: 11px;
+  color: #666;
 }
 
 @media (max-width: 520px) {
