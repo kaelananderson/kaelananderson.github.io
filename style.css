@@ -108,6 +108,20 @@ a:hover { text-decoration: underline; }
   display: block;
 }
 
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  border: 1px dashed #bbb;
+  color: #666;
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+}
+
 .home-links {
   margin-top: 1.5rem;
   display: flex;
@@ -182,6 +196,6 @@ footer {
 
 @media (max-width: 520px) {
   .home-grid { grid-template-columns: 1fr; }
-  .home-photo { max-width: 150px; }
+  .home-photo, .photo-placeholder { max-width: 150px; }
   .nav-links { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
 }
