@@ -22,12 +22,15 @@ body {
 /* HEADER — same on every page */
 header {
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 2rem 0 1rem;
 }
 
 .site-name {
   font-family: var(--serif);
-  font-size: clamp(2.0rem, 6vw, 4rem);
+  font-size: clamp(1.4rem, 5.5vw, 3.6rem);
   font-weight: normal;
   letter-spacing: 0.08em;
   text-transform: uppercase;
