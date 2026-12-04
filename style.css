@@ -178,9 +178,8 @@ body.home-page header, body.home-page nav { max-width: 780px; margin-left: auto;
 
 /* FOOTER */
 footer {
-  margin-top: 5rem;
-  padding: 2rem 0;
-  border-top: 1px solid var(--border);
+  margin-top: 0;
+  padding: 0 0 2rem;
   font-size: 11px;
   letter-spacing: 0.06em;
   color: #666;
