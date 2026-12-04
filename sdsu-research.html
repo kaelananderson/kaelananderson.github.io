@@ -66,6 +66,12 @@
 
     figure { margin: 1.5rem 0 0; }
 
+    .embed-frame {
+      width: 100%;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
     .embed-placeholder {
       width: 100%;
       padding: 3rem 2rem;
@@ -128,61 +134,71 @@
   <h1 class="reu-title">Mapping Encampments and Enforcement: How San Diego's Unsafe Camping Ordinance Changed the Geography of Unsheltered Homelessness</h1>
   <p class="reu-subtitle">GIS Research Data Assistant, Center for Human Dynamics in the Mobile Age (HDMA), San Diego State University · Sept 2024 – Present</p>
 
-  <section class="reu-section" aria-labelledby="project-heading">
-    <h2 id="project-heading">The project</h2>
+  <section class="reu-section" aria-label="Project description">
     <p>
-      Unsheltered homelessness is usually measured once a year, which misses how encampments
-      form, move, and disappear in between. In July 2023, San Diego began enforcing its Unsafe
-      Camping Ordinance, which bans camping in parks, canyons, and riverbeds and near schools,
-      shelters, and transit hubs, whether or not shelter beds are available. After the 2024 Supreme
-      Court decision in <em>City of Grants Pass v. Johnson</em>, more cities can pass laws like
-      this, so it matters to understand what they do.
+      Unsheltered homelessness in the United States is typically measured once a year through
+      Point-in-Time counts. These annual snapshots capture how many people are living unsheltered on
+      a single night, but they cannot show how encampments form, move, and disappear over the rest of
+      the year, or how those patterns respond to changes in local policy. This project uses
+      citizen-reported data to study those changes at a much finer scale in space and time.
     </p>
     <p>
-      This project, funded by the National Science Foundation and led by Dr. Atsushi Nara, uses
-      more than 100,000 resident reports from San Diego's Get It Done (311) app, along with city
-      encampment cleanup records, to ask how encampment hotspots and cleanups changed after
-      enforcement began.
+      The policy at the center of this work is San Diego's Unsafe Camping Ordinance, which the city
+      began enforcing in July 2023. The ordinance bans camping in parks, canyons, and riverbeds, and
+      within about two blocks of schools, shelters, and transit hubs, whether or not shelter beds are
+      available. The 2024 Supreme Court decision in <em>City of Grants Pass v. Johnson</em> has since
+      made it easier for cities across the country to adopt ordinances like this one, which makes
+      understanding their effects relevant well beyond San Diego. The project asks: after enforcement
+      began, did encampment hotspots move outward from Downtown, break into smaller pieces, or
+      concentrate further? And did the city's encampment cleanups line up with where and when those
+      hotspots were active?
+    </p>
+    <p>
+      To answer these questions, we draw on more than 100,000 reports that San Diego residents
+      submitted through the city's Get It Done (311) app, along with city encampment cleanup records
+      from 2021 to 2025. A machine-learning model, trained on 10,000 hand-coded reports, classifies
+      each report by what it describes, such as an active, abandoned, or transient camp. We then use
+      SaTScan, a tool originally developed to detect disease outbreaks, to identify space-time
+      clusters: places where encampment reports were unusually concentrated during a particular
+      period compared with the citywide pattern. Comparing these clusters before and after July 2023,
+      and against a comparison period with no policy change, allows us to describe how the
+      geography and timing of encampments shifted once enforcement began.
+    </p>
+    <p>
+      Only one published study, from San Francisco in 2025, has applied this kind of cluster analysis
+      to 311 encampment reports to examine a policy, and it studied a pause in enforcement rather than
+      the start of one. Our preliminary results suggest that enforcement in San Diego may have changed
+      the rhythm of encampments more than their location, with hotspots becoming more concentrated
+      Downtown and re-forming in the same places more quickly. These findings are early and describe
+      associations rather than cause and effect, and we are continuing to test their robustness. The
+      project is funded by the National Science Foundation (Award #2417568) and led by Dr. Atsushi
+      Nara at San Diego State University's Center for Human Dynamics in the Mobile Age (HDMA).
     </p>
   </section>
 
   <section class="reu-section" aria-labelledby="role-heading">
     <h2 id="role-heading">My role</h2>
     <p>
-      I have worked on the project since September 2024 as a GIS Research Data Assistant. I checked
-      the machine-learning model that sorts report text into encampment categories, and built the
-      data pipeline that prepares those reports for SaTScan, a tool originally designed to find
-      disease outbreaks that detects places where activity is unusually concentrated in time.
+      I joined the project in September 2024 as a GIS Research Data Assistant under the supervision
+      of Dr. Nara. My early work focused on data quality. I reviewed the machine-learning
+      classifications of 311 report text, sampling about 100 reports per category to check whether
+      reports labeled as active encampments in fact described them, and I built and debugged the data
+      pipeline that converts the classified reports into the location and case files SaTScan
+      requires.
     </p>
     <p>
-      I ran the cluster analysis, wrote Python tools to map and summarize the results, and designed
-      the before-and-after comparison and the analysis linking city cleanups to hotspots. I have
-      also contributed to the literature review for our manuscript and presented the work at a
-      national conference.
-    </p>
-  </section>
-
-  <section class="reu-section" aria-labelledby="findings-heading">
-    <h2 id="findings-heading">What we've found so far</h2>
-    <p>
-      Our results are preliminary and show associations, not cause and effect. After the
-      ordinance, hotspots did not scatter outward from Downtown. They became fewer, larger, and more
-      concentrated there. Cleanups also began lining up with active hotspots more often than chance
-      would predict, and Downtown hotspots re-formed in the same place much faster than before.
+      I then configured and ran the space-time cluster analysis. This included choosing a maximum
+      cluster size and grounding that choice in research on local and state camping laws and on how
+      far unhoused people typically travel in a day. I wrote Python tools to turn SaTScan's output into
+      maps and cluster-level data, and used them to analyze the 500 clusters the analysis detected.
+      I also designed and carried out the comparison of clusters before and after the ordinance, as
+      well as the analysis connecting city cleanups to active hotspots.
     </p>
     <p>
-      Together, this suggests enforcement may have changed the rhythm of encampments more than their
-      location, with camps being cleared and returning rather than resolving. Because 311 data
-      reflects who chooses to report, we are now testing how robust these patterns are before
-      drawing firmer conclusions.
+      Beyond the analysis, I have reviewed the research literature for our manuscript, which is in
+      preparation for submission to a peer-reviewed journal, and I have presented this work at the
+      American Association of Geographers Annual Meeting.
     </p>
-
-    <figure>
-      <!-- TODO: add figure -->
-      <!-- <img src="images/sdsu-cluster-map.png" alt="Map of San Diego showing space-time encampment clusters before and after July 2023, concentrated around Downtown" style="width:100%;display:block;border:1px solid var(--border);"> -->
-      <div class="embed-placeholder" role="img" aria-label="Placeholder for a map of encampment clusters before and after the ordinance">Figure coming soon: cluster map</div>
-      <figcaption>Encampment hotspots across San Diego, before and after enforcement began in July 2023.</figcaption>
-    </figure>
   </section>
 
   <section class="reu-section" aria-labelledby="pubs-heading">
@@ -190,20 +206,28 @@
     <ul class="pubs">
       <li>
         Nara, A., &amp; Anderson, K. (2027). "Evaluating Policy-Related Changes in Unsheltered
-        Homelessness through Spatiotemporal Analysis of 311 Data." American Association of
-        Geographers Annual Meeting, New York. (Accepted)
+        Homelessness through Spatiotemporal Analysis of 311 Data." Paper presentation, American
+        Association of Geographers Annual Meeting, New York, February 8–12, 2027. (Accepted)
       </li>
       <li>
         Nara, A., &amp; Anderson, K. (2025). "Examining Patterns and Trends in Unsheltered
-        Homelessness Encampments Using Spatiotemporal Data Analytics." American Association of
-        Geographers Annual Meeting, Detroit.
+        Homelessness Encampments Using Spatiotemporal Data Analytics." Paper presentation, American
+        Association of Geographers Annual Meeting, Detroit, March 24–28, 2025.
       </li>
       <li>
         Nara, A., &amp; Anderson, K. "Evaluating Policy-Driven Changes in Unsheltered Homelessness:
-        A Spatiotemporal Cluster Analysis of Citizen-Reported 311 Data." Manuscript in preparation.
+        A Spatiotemporal Cluster Analysis of Citizen-Reported 311 Data." Manuscript in preparation
+        for submission to a peer-reviewed journal.
         <!-- CONFIRM: current manuscript stage -->
       </li>
     </ul>
+
+    <figure>
+      <!-- TODO: add the AAG 2025 presentation. Upload the file to images/ and replace the placeholder below, e.g.:
+           <iframe src="images/aag-2025-presentation.pdf" class="embed-frame" height="500" title="AAG 2025 presentation: Examining Patterns and Trends in Unsheltered Homelessness Encampments"></iframe> -->
+      <div class="embed-placeholder" role="img" aria-label="Placeholder for the AAG 2025 presentation">AAG 2025 presentation coming soon</div>
+      <figcaption>"Examining Patterns and Trends in Unsheltered Homelessness Encampments Using Spatiotemporal Data Analytics," AAG Annual Meeting, Detroit, 2025.</figcaption>
+    </figure>
 
     <p class="page-ack">
       Supported by the National Science Foundation (Award #2417568). I am grateful for
